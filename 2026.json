@@ -1,5 +1,25 @@
 [
     {
+        "id": 228,
+        "url": "https://assets.xz-studio-gallery.com/full/20261212_WB_XZ.jpg",
+        "date": "2026-12-12",
+        "month": "December",
+        "year": "2026",
+        "tags": [
+            "央视新闻"
+        ],
+        "groupName": "202612",
+        "link": "https://weibo.com/1792951112/5375403402469064",
+        "type": "screenshot",
+        "platform": "weibo",
+        "note": "",
+        "description": "",
+        "postText": "铭记历史，吾辈自强！#一起传递南京大屠杀真相##南京大屠杀惨案89周年#",
+        "postGroup": "5375403402469064",
+        "size_mb": 0.14,
+        "englishTags": []
+    },
+    {
         "id": 224,
         "url": "https://assets.xz-studio-gallery.com/full/20261119_XZ-Weibo-1.jpg",
         "date": "2026-11-19",
