@@ -4693,15 +4693,19 @@ if (location.hostname.includes('github.io') && !localStorage.getItem('cfBannerDi
 (function(){
   if(!/^https?:$/.test(location.protocol)||!window.fetch)return;
   var Y=new Date().getFullYear();
-  var DATA=[Y+'.json'];
-  var files=[location.pathname].concat(DATA), seen={}, busy=false, box=document.getElementById('xzUpd');
+  // NOW = this year's data, checked every 5 min; OLD = earlier years' files, checked too when the visitor comes back
+  // (autosync also edits past years, e.g. a 2021 entry). yrs() lists last year down to the first year.
+  function yrs(f,first){var o=[];for(var y=Y-1;y>=first;y--)o.push(f(y));return o;}
+  var NOW=[Y+'.json'], OLD=yrs(function(y){return y+'.json';},2015);
+  var nowFiles=[location.pathname].concat(NOW), files=nowFiles.concat(OLD), seen={}, busy=false, box=document.getElementById('xzUpd');
   function get(p){
     return fetch(p,{cache:'no-cache'}).then(function(r){return r.ok?r.text():(r.status===404?'':null);}).catch(function(){return null;});
   }
-  function check(){
+  function check(list){
+    list=list&&list.length?list:files;
     if(busy||document.visibilityState!=='visible'||!box.hidden)return;
     busy=true;
-    Promise.all(files.map(function(p){return get(p).then(function(t){return (t!==null&&p in seen&&seen[p]!==null&&t!==seen[p])?p:'';});})).then(function(ch){
+    Promise.all(list.map(function(p){return get(p).then(function(t){return (t!==null&&p in seen&&seen[p]!==null&&t!==seen[p])?p:'';});})).then(function(ch){
       ch=ch.filter(Boolean);
       if(ch.length){
         var data=ch.some(function(p){return p!==location.pathname;});
@@ -4714,9 +4718,9 @@ if (location.hostname.includes('github.io') && !localStorage.getItem('cfBannerDi
   }
   function start(){
     Promise.all(files.map(function(p){return get(p).then(function(t){seen[p]=t;});})).then(function(){
-      document.addEventListener('visibilitychange',check);
-      window.addEventListener('pageshow',function(e){if(e.persisted)check();});
-      setInterval(check,5*60*1000);
+      document.addEventListener('visibilitychange',function(){check(files);});
+      window.addEventListener('pageshow',function(e){if(e.persisted)check(files);});
+      setInterval(function(){check(nowFiles);},5*60*1000);
     });
   }
   document.getElementById('xzUpdBtn').addEventListener('click',function(){location.reload();});
