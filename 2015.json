@@ -25,7 +25,9 @@
         ],
         "type": "attached",
         "url": "https://assets.xz-studio-gallery.com/full/20151231_XZ-Weibo-4.jpg",
-        "year": "2015"
+        "year": "2015",
+        "width": 900,
+        "height": 900
     },
     {
         "date": "2015-12-31",
@@ -53,7 +55,9 @@
         ],
         "type": "attached",
         "url": "https://assets.xz-studio-gallery.com/full/20151231_XZ-Weibo-1.jpg",
-        "year": "2015"
+        "year": "2015",
+        "width": 720,
+        "height": 720
     },
     {
         "date": "2015-12-31",
@@ -81,7 +85,9 @@
         ],
         "type": "attached",
         "url": "https://assets.xz-studio-gallery.com/full/20151231_XZ-Weibo-2.jpg",
-        "year": "2015"
+        "year": "2015",
+        "width": 500,
+        "height": 500
     },
     {
         "date": "2015-12-31",
@@ -109,7 +115,9 @@
         ],
         "type": "attached",
         "url": "https://assets.xz-studio-gallery.com/full/20151231_XZ-Weibo-3.jpg",
-        "year": "2015"
+        "year": "2015",
+        "width": 440,
+        "height": 440
     },
     {
         "date": "2015-12-31",
@@ -134,7 +142,9 @@
         ],
         "type": "screenshot",
         "url": "https://assets.xz-studio-gallery.com/full/20151231_WB_XZ.jpg",
-        "year": "2015"
+        "year": "2015",
+        "width": 750,
+        "height": 746
     },
     {
         "date": "2015-12-25",
@@ -160,7 +170,9 @@
         ],
         "type": "attached",
         "url": "https://assets.xz-studio-gallery.com/full/20151225_XZ.mp4",
-        "year": "2015"
+        "year": "2015",
+        "width": 848,
+        "height": 480
     },
     {
         "date": "2015-12-25",
@@ -183,7 +195,9 @@
         ],
         "type": "screenshot",
         "url": "https://assets.xz-studio-gallery.com/full/20151225_WB_XZ.jpg",
-        "year": "2015"
+        "year": "2015",
+        "width": 1079,
+        "height": 1101
     },
     {
         "date": "2015-12-18",
@@ -207,7 +221,9 @@
         ],
         "type": "attached",
         "url": "https://assets.xz-studio-gallery.com/full/20151218_XZ.mp4",
-        "year": "2015"
+        "year": "2015",
+        "width": 848,
+        "height": 480
     },
     {
         "date": "2015-12-18",
@@ -229,7 +245,9 @@
         ],
         "type": "screenshot",
         "url": "https://assets.xz-studio-gallery.com/full/20151218_WB_XZ.jpg",
-        "year": "2015"
+        "year": "2015",
+        "width": 1080,
+        "height": 1080
     },
     {
         "date": "2015-12-11",
@@ -253,7 +271,9 @@
         ],
         "type": "attached",
         "url": "https://assets.xz-studio-gallery.com/full/20151211_XZ.mp4",
-        "year": "2015"
+        "year": "2015",
+        "width": 848,
+        "height": 480
     },
     {
         "date": "2015-12-11",
@@ -275,7 +295,9 @@
         ],
         "type": "screenshot",
         "url": "https://assets.xz-studio-gallery.com/full/20151211_WB_XZ.jpg",
-        "year": "2015"
+        "year": "2015",
+        "width": 1080,
+        "height": 1013
     },
     {
         "date": "2015-12-04",
@@ -297,7 +319,9 @@
         ],
         "type": "screenshot",
         "url": "https://assets.xz-studio-gallery.com/full/20151204_WB_XZ.jpg",
-        "year": "2015"
+        "year": "2015",
+        "width": 1076,
+        "height": 1110
     },
     {
         "date": "2015-12-04",
@@ -321,7 +345,9 @@
         ],
         "type": "attached",
         "url": "https://assets.xz-studio-gallery.com/full/20151204_XZ.mp4",
-        "year": "2015"
+        "year": "2015",
+        "width": 854,
+        "height": 480
     },
     {
         "date": "2015-11-27",
@@ -343,7 +369,9 @@
         ],
         "type": "attached",
         "url": "https://assets.xz-studio-gallery.com/full/20151127_XZ.mp4",
-        "year": "2015"
+        "year": "2015",
+        "width": 854,
+        "height": 480
     },
     {
         "date": "2015-11-27",
@@ -364,7 +392,9 @@
         ],
         "type": "screenshot",
         "url": "https://assets.xz-studio-gallery.com/full/20151127_WB_XZ.jpg",
-        "year": "2015"
+        "year": "2015",
+        "width": 690,
+        "height": 643
     },
     {
         "date": "2015-11-20",
@@ -387,7 +417,9 @@
         "type": "screenshot",
         "url": "https://assets.xz-studio-gallery.com/full/20151120_XZ-Weibo-1.jpg",
         "year": "2015",
-        "postGroup": "2015-11-20_1"
+        "postGroup": "2015-11-20_1",
+        "width": 1536,
+        "height": 1580
     },
     {
         "date": "2015-11-20",
@@ -407,7 +439,9 @@
         "type": "attached",
         "url": "https://assets.xz-studio-gallery.com/full/20151120_XZ.mp4",
         "year": "2015",
-        "postGroup": "2015-11-20_1"
+        "postGroup": "2015-11-20_1",
+        "width": 854,
+        "height": 480
     },
     {
         "date": "2015-10-07",
@@ -429,6 +463,8 @@
         ],
         "type": "screenshot",
         "url": "https://assets.xz-studio-gallery.com/full/20151007_WB_XZ.jpg",
-        "year": "2015"
+        "year": "2015",
+        "width": 750,
+        "height": 330
     }
 ]
