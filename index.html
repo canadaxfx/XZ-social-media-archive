@@ -3726,6 +3726,7 @@ if (location.hostname.includes('github.io') && !localStorage.getItem('cfBannerDi
         currentGroupPhotos.sort((a, b) => a.date.localeCompare(b.date));
         currentPhotoIndex = currentGroupPhotos.findIndex((i) => i._uid === uid);
         document.getElementById("photoModal").classList.remove("hidden");
+        viewerPushHistory();
         updateModalView();
         generateThumbnails();
         document.addEventListener("keydown", handleKeyNav);
@@ -3739,28 +3740,22 @@ if (location.hostname.includes('github.io') && !localStorage.getItem('cfBannerDi
         const isVideo = photo.url.match(/\.(mp4|mov)$/i);
         const isYT = isYouTubeUrl(photo.url);
 
-        let ytFrame = document.getElementById('modalYouTube');
-        if (!isYT && ytFrame) {
-          ytFrame.src = '';
-          ytFrame.classList.add('hidden');
-          ytFrame.parentNode && ytFrame.parentNode.classList.remove('yt-active');
-        }
+        // A new iframe per video: changing an existing iframe's src adds a browser-history entry,
+        // which would swallow the visitor's Back press.
+        removeYouTubeFrame();
 
         if (isYT) {
           img.classList.add("hidden");
           vid.classList.add("hidden");
           if (vid) { vid.pause(); vid.src = ''; }
-          if (!ytFrame) {
-            ytFrame = document.createElement('iframe');
-            ytFrame.id = 'modalYouTube';
-            ytFrame.className = 'modal-youtube';
-            ytFrame.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
-            ytFrame.setAttribute('allowfullscreen', '');
-            vid.parentNode.insertBefore(ytFrame, vid.nextSibling);
-          }
-          ytFrame.classList.remove('hidden');
-          vid.parentNode.classList.add('yt-active');
+          const ytFrame = document.createElement('iframe');
+          ytFrame.id = 'modalYouTube';
+          ytFrame.className = 'modal-youtube';
+          ytFrame.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
+          ytFrame.setAttribute('allowfullscreen', '');
           ytFrame.src = `https://www.youtube.com/embed/${getYouTubeId(photo.url)}?autoplay=1&rel=0`;
+          vid.parentNode.insertBefore(ytFrame, vid.nextSibling);
+          vid.parentNode.classList.add('yt-active');
         } else if (isVideo) {
           img.classList.add("hidden");
           vid.classList.remove("hidden");
@@ -3977,18 +3972,46 @@ if (location.hostname.includes('github.io') && !localStorage.getItem('cfBannerDi
         btn.textContent = open ? "📋 原文 ▼" : "📋 收起 ▲";
       }
 
+      /* ---------- Browser / phone Back closes the open photo ----------
+         Opening the viewer adds ONE history entry; next/previous photo adds none, so a single Back
+         always returns to the grid. Closing with ×, Escape or the backdrop removes that entry again. */
+      let _viewerBackPending = false;
+      function viewerIsOpen() { return !document.getElementById("photoModal").classList.contains("hidden"); }
+      function viewerPushHistory() {
+        if (!_viewerBackPending && !(history.state && history.state.photoViewer)) history.pushState({ photoViewer: 1 }, "");
+      }
+      window.addEventListener("popstate", () => {
+        if (_viewerBackPending) {            // our own history.back() from closeModal()
+          _viewerBackPending = false;
+          if (viewerIsOpen()) viewerPushHistory();   // reopened before it finished
+          return;
+        }
+        if (viewerIsOpen() && !(history.state && history.state.photoViewer)) {
+          if (_vcInFs()) vcExitFs();
+          hideViewer();
+        }
+      });
+
+      function removeYouTubeFrame() {
+        const ytFrame = document.getElementById('modalYouTube');
+        if (!ytFrame) return;
+        ytFrame.parentNode.classList.remove('yt-active');
+        ytFrame.remove();
+      }
+
       function closeModal() {
+        if (!viewerIsOpen()) return;
+        hideViewer();
+        if (history.state && history.state.photoViewer) { _viewerBackPending = true; history.back(); }
+      }
+
+      function hideViewer() {
         const videoElement = document.getElementById("modalVideo");
         if (videoElement) {
             videoElement.pause();
             videoElement.src = "";
         }
-        const ytFrame = document.getElementById('modalYouTube');
-        if (ytFrame) {
-          ytFrame.src = '';
-          ytFrame.classList.add('hidden');
-          ytFrame.parentNode && ytFrame.parentNode.classList.remove('yt-active');
-        }
+        removeYouTubeFrame();
         document.getElementById("photoModal").classList.add("hidden");
         document.removeEventListener("keydown", handleKeyNav);
         if (playlistMode) { playlistMode = false; plRender(); }
@@ -4192,6 +4215,7 @@ if (location.hostname.includes('github.io') && !localStorage.getItem('cfBannerDi
           currentGroupPhotos = group || [...playlist];
           currentPhotoIndex = index;
           document.getElementById('photoModal').classList.remove('hidden');
+          viewerPushHistory();
           updateModalView();
           generateThumbnails();
           updateNavigationButtons();
