@@ -2507,7 +2507,7 @@ if (location.hostname.includes('github.io') && !localStorage.getItem('cfBannerDi
 
       /* ---------- Constants & State ---------- */
       // --- VARIABLES ---
-      const DATA_VER = '20261117-1'; // bump when pushing new JSON to GitHub
+      const DATA_VER = '20261231-1'; // bump when pushing new JSON to GitHub
       let allData = [];
       let categoryData = [];
       let activeData = [];
@@ -2583,9 +2583,22 @@ if (location.hostname.includes('github.io') && !localStorage.getItem('cfBannerDi
         // never-manually-grouped post already share one link from fetch time).
         const ARCHIVE_PLATFORM_ORDER = ['weibo', 'oasis', 'ins', 'douyin', 'rednote', 'x', 'twitter'];
         const _platformRank = p => { const i = ARCHIVE_PLATFORM_ORDER.indexOf(p); return i === -1 ? 99 : i; };
+        // Same day: newest post first by postTime (Beijing time), posts without a
+        // time last. A group uses its earliest time, so its entries stay together.
+        const _groupTime = {};
+        const _groupKey = (i) => i.date + '|' + (i.postGroup || i.link);
+        combined.forEach((i) => {
+          if (!i.postTime || !(i.postGroup || i.link)) return;
+          const k = _groupKey(i);
+          if (!_groupTime[k] || i.postTime < _groupTime[k]) _groupTime[k] = i.postTime;
+        });
+        const _postTime = (i) =>
+          ((i.postGroup || i.link) ? _groupTime[_groupKey(i)] : i.postTime) || '';
         combined.sort((a, b) => {
           const dc = b.date.localeCompare(a.date);
           if (dc !== 0) return dc;
+          const ptc = _postTime(b).localeCompare(_postTime(a));
+          if (ptc !== 0) return ptc;
           const ag = a.postGroup || a.link || '';
           const bg = b.postGroup || b.link || '';
           const gc = ag.localeCompare(bg);
