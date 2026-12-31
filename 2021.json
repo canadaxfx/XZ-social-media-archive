@@ -6077,7 +6077,7 @@
         "postTime": "2021-02-16 13:30:58"
     },
     {
-        "date": "2021-02-13",
+        "date": "2021-02-14",
         "duration": 59,
         "englishTags": [
             "douyin",
@@ -6098,7 +6098,7 @@
             "水拓"
         ],
         "type": "attached",
-        "url": "https://assets.xz-studio-gallery.com/full/20210213_DY_XZ.mp4",
+        "url": "https://assets.xz-studio-gallery.com/full/20210214_DY_XZ.mp4",
         "year": "2021",
         "platform_links": [
             {
@@ -6109,6 +6109,34 @@
         "width": 720,
         "height": 1280,
         "postTime": "2021-02-14 12:29:43"
+    },
+    {
+        "date": "2021-02-13",
+        "duration": 9,
+        "englishTags": [
+            "soul land",
+            "douyin",
+            "drama promotion"
+        ],
+        "groupName": "202102",
+        "id": 17,
+        "link": "https://www.douyin.com/video/6928577638671977735",
+        "month": "February",
+        "photoText": "",
+        "platform": "douyin",
+        "postText": "#斗罗大陆野生武魂 集中精神，你也可以召唤出你自己的武魂。#斗罗大陆电视剧",
+        "quality": "720p",
+        "size_mb": 1.51,
+        "standalone": true,
+        "tags": [
+            "斗罗大陆"
+        ],
+        "type": "attached",
+        "url": "https://assets.xz-studio-gallery.com/full/20210213_DY_XZ-2.mp4",
+        "year": "2021",
+        "width": 720,
+        "height": 1280,
+        "postTime": "2021-02-13 10:59:51"
     },
     {
         "date": "2021-02-12",
@@ -6230,34 +6258,6 @@
         "width": 1080,
         "height": 1004,
         "postTime": "2021-02-12 22:30:21"
-    },
-    {
-        "date": "2021-02-12",
-        "duration": 9,
-        "englishTags": [
-            "soul land",
-            "douyin",
-            "drama promotion"
-        ],
-        "groupName": "202102",
-        "id": 17,
-        "link": "https://www.douyin.com/video/6928577638671977735",
-        "month": "February",
-        "photoText": "",
-        "platform": "douyin",
-        "postText": "#斗罗大陆野生武魂 集中精神，你也可以召唤出你自己的武魂。#斗罗大陆电视剧",
-        "quality": "720p",
-        "size_mb": 1.51,
-        "standalone": true,
-        "tags": [
-            "斗罗大陆"
-        ],
-        "type": "attached",
-        "url": "https://assets.xz-studio-gallery.com/full/20210212_DY_XZ.mp4",
-        "year": "2021",
-        "width": 720,
-        "height": 1280,
-        "postTime": "2021-02-13 10:59:51"
     },
     {
         "date": "2021-02-11",
