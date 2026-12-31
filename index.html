@@ -2541,11 +2541,9 @@ if (location.hostname.includes('github.io') && !localStorage.getItem('cfBannerDi
       /* ---------- Data Loading ---------- */
       // --- DATA LOADING & TABS ---
       async function loadAllData() {
-        // Files array remains the same
-        const files = [
-          2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016,
-          2015,
-        ];
+        // Newest first, up to the current year in Beijing (UTC+8); a year without a file yet is skipped.
+        const latestYear = Math.max(2027, new Date(Date.now() + 8 * 3600e3).getUTCFullYear());
+        const files = Array.from({ length: latestYear - 2015 + 1 }, (_, i) => latestYear - i);
         let combined = [];
 
         for (let f of files) {
